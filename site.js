@@ -26,7 +26,9 @@ $$('.rail-wrap').forEach(w=>{const r=$('.rail',w),l=$('.arr.l',w),rt=$('.arr.r',
  const upd=()=>{if(l){l.disabled=r.scrollLeft<4;rt.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-4}
   if(dots){const i=Math.round(r.scrollLeft/step());[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}};
  l&&(l.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'}));rt&&(rt.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'}));
- r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
+ r.addEventListener('scroll',upd,{passive:true});
+ /* schraeg-02-12: Rad/Touchpad schräg über der Reihe = die Seite scrollt; seitwärts bleibt die Reihe */
+ r.addEventListener('wheel',e=>{const f=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,dx=e.deltaX*f,dy=e.deltaY*f;if(e.ctrlKey||dx===0||Math.abs(dy)<Math.abs(dx))return;e.preventDefault();window.scrollBy({top:dy,left:0,behavior:'instant'})},{passive:false});addEventListener('resize',upd);upd()});
 /* team tap */
 $$('.mem').forEach(m=>m.addEventListener('click',()=>{if(!matchMedia('(hover:hover)').matches)m.classList.toggle('open')}));
 /* accordions */
