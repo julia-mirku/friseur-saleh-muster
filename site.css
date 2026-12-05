@@ -327,3 +327,7 @@ footer .base nav{display:flex;gap:18px;flex-wrap:wrap}
 /* fon-06-12: «Фактура 1» (Putz wie My Beauty Home, Farbe Saleh) – fester Hintergrund, nur GitHub-Version */
 body{background-color:#F4ECE4;background-image:radial-gradient(900px 700px at 0% 4%,rgba(235,217,205,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(176,122,94,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(235,217,205,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(235,217,205,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(176,122,94,.06),transparent 70%),url(img/bg_putz_saleh.webp);background-size:auto,auto,auto,auto,auto,640px 640px}
 body::before{display:none}
+
+/* fon-06-12b: Фактура 1 auch auf Kopfzeile (etwas dunkler) und dunklem Fuß – nur GitHub-Version */
+.top{background:#ECE2D8 url(img/bg_putz_saleh_head.webp) 0 0/640px 640px}
+footer{background:var(--ink) url(img/bg_putz_saleh_foot.webp) 0 0/640px 640px}
