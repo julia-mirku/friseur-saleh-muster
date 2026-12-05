@@ -51,8 +51,5 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&lb){lb.classList.remove('ope
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv,.himg,.pimg').forEach(el=>io.observe(el));
 
-/* fon-06-12: Schalter «Фон: Сейчас / Новый» (Standard: Новый) */
-(function(){var t=document.querySelector('.top');if(!t)return;var k='saleh_bg',v='n';try{v=localStorage.getItem(k)||'n'}catch(e){}
-var d=document.createElement('div');d.className='bgsw notranslate';d.setAttribute('translate','no');d.innerHTML='Фон: <button type="button" data-v="a">Сейчас</button><button type="button" data-v="n">Новый</button>';t.appendChild(d);
-function set(x){document.body.classList.toggle('bgn',x==='n');[].forEach.call(d.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===x)});try{localStorage.setItem(k,x)}catch(e){}}
-d.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.getAttribute('data-v'))});set(v)})();
+/* fon-06-12: Schalter entfernt, alte Wahl löschen */
+try{localStorage.removeItem('saleh_bg')}catch(e){}
