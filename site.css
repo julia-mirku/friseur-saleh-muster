@@ -331,3 +331,5 @@ body::before{display:none}
 /* fon-06-12b: Фактура 1 auch auf Kopfzeile (etwas dunkler) und dunklem Fuß – nur GitHub-Version */
 .top{background:#ECE2D8 url(img/bg_putz_saleh_head.webp) 0 0/640px 640px}
 footer{background:var(--ink) url(img/bg_putz_saleh_foot.webp) 0 0/640px 640px}
+/* ph-06-12: правое фото первого экрана на компьютере целиком в окне */
+@media (min-width:921px){.himg{min-height:0;max-height:min(690px,calc(100svh - 190px));align-self:start}}
