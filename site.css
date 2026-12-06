@@ -3,15 +3,13 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:"Wix Madefor Text",system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .25 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-main,header,footer,.draft{position:relative;z-index:1}
+main,header,footer{position:relative;z-index:1}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid var(--cu);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1220px,100% - 48px);margin-inline:auto}
-.draft{background:var(--ink);color:#E9DCD2;font-size:13px;text-align:center;padding:7px 16px}
-.draft b{color:var(--cu2);font-weight:600}
 /* header */
 .top{position:sticky;top:0;z-index:50;background:rgba(244,236,228,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:22px;height:74px}
@@ -293,7 +291,6 @@ footer .base nav{display:flex;gap:18px;flex-wrap:wrap}
 }
 @media (max-width:640px){
  .wrap{width:calc(100% - 32px)}
- .draft{font-size:12px;padding:6px 12px;line-height:1.35}
  .top .wrap{height:64px}.brand img{height:40px}
  .quick .btn{padding:10px 14px;font-size:14px}.quick .btn .t{display:none}
  section{padding:52px 0}
