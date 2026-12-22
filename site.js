@@ -10,14 +10,25 @@ const H={1:null,2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[8,14],0:null};
 const DN=['So','Mo','Di','Mi','Do','Fr','Sa'],DL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}));const td=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
 const f=h=>String(h).padStart(2,'0')+':00';
-$$('.js-today').forEach(el=>{const st=$('.st',el),hs=$('.hs',el),dot=$('.dot',el),h=H[td];
- if(h&&hr>=h[0]&&hr<h[1]){st.textContent='Jetzt geöffnet';hs.textContent='heute bis '+f(h[1])+' Uhr'}
- else{dot.classList.add('zu');let n=td,k=0;do{n=(n+1)%7;k++}while(!H[n]);
-  if(h&&hr<h[0]){st.textContent='Heute ab '+f(h[0])+' Uhr';hs.textContent='bis '+f(h[1])+' Uhr'}
-  else{st.textContent='Gerade geschlossen';hs.textContent='öffnet '+(k===1?'morgen':DL[n])+' '+f(H[n][0])+' Uhr'}}});
+/* nacht-22-12: Feiertage Baden-Württemberg geschlossen; 24.12. und 31.12. ohne Angaben des Salons: «Zeiten auf Anfrage» */
+const tag=o=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+o);
+const ostern=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,g=Math.floor((8*b+13)/25),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return new Date(y,Math.floor(x/31)-1,x%31+1)};
+const besonders=o=>{const x=tag(o),md=(x.getMonth()+1)*100+x.getDate(),fix={101:'Neujahr',106:'Heilige Drei Könige',501:'Tag der Arbeit',1003:'Tag der Deutschen Einheit',1101:'Allerheiligen',1225:'1. Weihnachtstag',1226:'2. Weihnachtstag'};
+ if(md===1224)return{a:1,n:'Heiligabend'};if(md===1231)return{a:1,n:'Silvester'};if(fix[md])return{a:0,n:fix[md]};
+ const dd=Math.round((x-ostern(x.getFullYear()))/864e5),bew={'-2':'Karfreitag','1':'Ostermontag','39':'Christi Himmelfahrt','50':'Pfingstmontag','60':'Fronleichnam'};return bew[dd]?{a:0,n:bew[dd]}:null};
+$$('.js-today').forEach(el=>{const st=$('.st',el),hs=$('.hs',el),dot=$('.dot',el),h=H[td],b=besonders(0);
+ if(h&&b&&b.a){dot.classList.add('af');st.textContent='Heute Zeiten auf Anfrage';hs.textContent=b.n;return}
+ if(h&&!b&&hr>=h[0]&&hr<h[1]){st.textContent='Jetzt geöffnet';hs.textContent='heute bis '+f(h[1])+' Uhr';return}
+ dot.classList.add('zu');
+ if(h&&!b&&hr<h[0]){st.textContent='Heute ab '+f(h[0])+' Uhr';hs.textContent='bis '+f(h[1])+' Uhr';return}
+ const zu=j=>{const s=besonders(j);return !H[(td+j)%7]||(s&&!s.a)};
+ let k=1;while(k<60&&zu(k))k++;const n=(td+k)%7,bk=besonders(k),sp=[...Array(k).keys()].some(j=>j>0&&H[(td+j)%7]);
+ st.textContent=b?'Heute geschlossen':'Gerade geschlossen';
+ hs.textContent=(b?b.n+' · ':'')+(bk?(k===1?'morgen':DL[n])+' '+bk.n+': Zeiten auf Anfrage':(sp?'regulär wieder '+DL[n]+' ab ':'öffnet '+(k===1?'morgen':DL[n])+' ')+f(H[n][0])+' Uhr')});
 $$('.week').forEach(w=>{const di=w.nextElementSibling;
- [1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button');b.type='button';b.innerHTML=DN[d]+'<small>'+(H[d]?H[d][0]+'–'+H[d][1]:'zu')+'</small>';if(!H[d])b.classList.add('zu');b.dataset.d=d;w.appendChild(b)});
- const pick=d=>{$$('button',w).forEach(b=>b.classList.toggle('on',+b.dataset.d===d));di.innerHTML=(d===td?'<b>Heute</b> · ':'')+DL[d]+': '+(H[d]?'<b>'+f(H[d][0])+' – '+f(H[d][1])+' Uhr</b>':'geschlossen')};
+ [1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button'),s=H[d]&&besonders((d-td+7)%7);b.type='button';b.innerHTML=DN[d]+'<small>'+(s?(s.a?'Anfrage':'zu'):(H[d]?H[d][0]+'–'+H[d][1]:'zu'))+'</small>';if(!H[d]||(s&&!s.a))b.classList.add('zu');b.dataset.d=d;w.appendChild(b)});
+ const pick=d=>{const o=(d-td+7)%7,s=H[d]&&besonders(o),x=tag(o);$$('button',w).forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
+  di.innerHTML=(d===td?'<b>Heute</b> · ':'')+DL[d]+(s?', '+x.getDate()+'.'+(x.getMonth()+1)+'. '+s.n+': '+(s.a?'<b>Zeiten auf Anfrage</b>':'geschlossen'):': '+(H[d]?'<b>'+f(H[d][0])+' – '+f(H[d][1])+' Uhr</b>':'geschlossen'))};
  w.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.d)});pick(td)});
 /* rails */
 $$('.rail-wrap').forEach(w=>{const r=$('.rail',w),l=$('.arr.l',w),rt=$('.arr.r',w),dots=$('.dots',w);
@@ -28,7 +39,7 @@ $$('.rail-wrap').forEach(w=>{const r=$('.rail',w),l=$('.arr.l',w),rt=$('.arr.r',
  l&&(l.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'}));rt&&(rt.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'}));
  r.addEventListener('scroll',upd,{passive:true});
  /* schraeg-02-12: Rad/Touchpad schräg über der Reihe = die Seite scrollt; seitwärts bleibt die Reihe */
- r.addEventListener('wheel',e=>{const f=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,dx=e.deltaX*f,dy=e.deltaY*f;if(e.ctrlKey||dx===0||Math.abs(dy)<Math.abs(dx))return;e.preventDefault();window.scrollBy({top:dy,left:0,behavior:'instant'})},{passive:false});addEventListener('resize',upd);upd()});
+ r.addEventListener('wheel',e=>{if(!e.cancelable)return;const f=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,dx=e.deltaX*f,dy=e.deltaY*f;if(e.ctrlKey||dx===0||Math.abs(dy)<Math.abs(dx))return;e.preventDefault();window.scrollBy({top:dy,left:0,behavior:'instant'})},{passive:false});addEventListener('resize',upd);upd()});
 /* team tap */
 $$('.mem').forEach(m=>m.addEventListener('click',()=>{if(!matchMedia('(hover:hover)').matches)m.classList.toggle('open')}));
 /* accordions */

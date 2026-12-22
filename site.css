@@ -333,3 +333,11 @@ body::before{display:none}
 footer{background:var(--ink) url(img/bg_putz_saleh_foot.webp) 0 0/640px 640px}
 /* ph-06-12: правое фото первого экрана на компьютере целиком в окне */
 @media (min-width:921px){.himg{min-height:0;max-height:min(690px,calc(100svh - 190px));align-self:start}}
+
+/* nacht-22-12: nur Brüche, Aussehen gleich */
+.pside .btn{white-space:normal;text-align:center;justify-content:center;max-width:100%}
+.form label{min-width:0}.form input,.form textarea{min-width:0;width:100%;box-sizing:border-box}
+.dot.af{background:#C9A27A;box-shadow:0 0 0 4px rgba(201,162,122,.2)}
+/* Karte hebt sich beim Zeigen um 4px: unsichtbarer Streifen darunter, damit sie am unteren Rand nicht flackert */
+@media (hover:hover){.svc,.step{overflow:visible}.svc .im{border-radius:22px 22px 0 0}.step .im{border-radius:24px 24px 0 0}.svc:hover,.step:hover,.bk a:hover{position:relative}
+.svc:hover::after,.step:hover::after,.bk a:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px}}
