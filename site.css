@@ -341,3 +341,9 @@ footer{background:var(--ink) url(img/bg_putz_saleh_foot.webp) 0 0/640px 640px}
 /* Karte hebt sich beim Zeigen um 4px: unsichtbarer Streifen darunter, damit sie am unteren Rand nicht flackert */
 @media (hover:hover){.svc,.step{overflow:visible}.svc .im{border-radius:22px 22px 0 0}.step .im{border-radius:24px 24px 0 0}.svc:hover,.step:hover,.bk a:hover{position:relative}
 .svc:hover::after,.step:hover::after,.bk a:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px}}
+/* 22-12: Beschreibung der Meister ganz sichtbar */
+.mem p{line-height:1.45}
+.mem.open p{max-height:270px}
+.mem.open .cap{background:linear-gradient(0deg,rgba(36,27,22,.92),rgba(36,27,22,.78) 80%,transparent)}
+@media (hover:hover){.mem:hover p{max-height:270px}.mem:hover .cap{background:linear-gradient(0deg,rgba(36,27,22,.92),rgba(36,27,22,.78) 80%,transparent)}}
+@media (min-width:921px) and (max-width:1279px){.rail:has(>.mem){grid-auto-columns:calc((100% - 36px)/3)}.mem{aspect-ratio:4/5.6}.mem p{font-size:12.5px;line-height:1.4}}
