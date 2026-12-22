@@ -61,7 +61,10 @@ lb&&lb.addEventListener('click',()=>{lb.classList.remove('open');document.body.s
 addEventListener('keydown',e=>{if(e.key==='Escape'&&lb){lb.classList.remove('open');document.body.style.overflow=''}});
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
-$$('.rv,.himg,.pimg').forEach(el=>io.observe(el));
+/* 22-12: Text im ersten Bild erst einblenden, wenn seine Schriften da sind (höchstens 0,9 s), sonst springt die Überschrift */
+const warten=document.documentElement.classList.contains('frueh')&&document.fonts?$$('.hero .rv'):[];
+$$('.rv,.himg,.pimg').forEach(el=>warten.includes(el)||io.observe(el));
+if(warten.length){document.body.offsetHeight;Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]).then(()=>warten.forEach(el=>io.observe(el)))}
 
 /* fon-06-12: Schalter entfernt, alte Wahl löschen */
 try{localStorage.removeItem('saleh_bg')}catch(e){}

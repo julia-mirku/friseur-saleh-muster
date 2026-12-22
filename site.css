@@ -273,7 +273,7 @@ footer .base nav{display:flex;gap:18px;flex-wrap:wrap}
 .lb.open{display:grid}
 .lb img{max-width:94vw;max-height:88vh;border-radius:12px;transition:transform .35s var(--ease);cursor:zoom-in}
 .lb img.z{transform:scale(1.8);cursor:zoom-out}
-.lb .x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px}
+.lb .x{z-index:2;position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
