@@ -382,3 +382,6 @@ footer .cols>div:nth-child(4)>h4:nth-of-type(1){grid-column:1/-1;grid-row:5;marg
 footer .base nav{gap:0 10px}footer .base nav a:first-child{flex-basis:100%}
 footer .cols>div:nth-child(4)>p:nth-of-type(1){grid-column:1/-1;grid-row:6}
 }
+/* umbruch-22-12: kein einzelnes Wort allein in der letzten Zeile */
+main p,main q,main li{text-wrap:pretty}
+main section:not(.hero) h1,main h2,main h3,main .kick,main .btn,main .gsum,main .more,main .qa>button,main .pcat>button,main .prow .n,main .svc p,main .big p,main .step p,main .mem p,main .phero p{text-wrap:balance}

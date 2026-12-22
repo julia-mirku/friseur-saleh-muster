@@ -1,5 +1,7 @@
 document.documentElement.classList.add('js');
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+/* umbruch-22-12: die letzten zwei Wörter eines Absatzes bleiben zusammen */
+$$('main p,main q').forEach(e=>{const n=e.lastChild;if(!n||n.nodeType!==3)return;if(/^ \S{1,24}\s*$/.test(n.data)){n.data='\u00a0'+n.data.slice(1);return}const m=n.data.match(/^([\s\S]*\S) (\S{1,24}\s*)$/);if(m&&m[1].split(' ').length>3&&!/\u00a0/.test(m[2])&&!m[2].includes('@'))n.data=m[1]+'\u00a0'+m[2]});
 /* burger */
 $('.burger')?.addEventListener('click',()=>document.body.classList.toggle('mopen'));
 $$('.mnav a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('mopen')));
@@ -26,7 +28,7 @@ $$('.js-today').forEach(el=>{const st=$('.st',el),hs=$('.hs',el),dot=$('.dot',el
  st.textContent=b?'Heute geschlossen':'Gerade geschlossen';
  hs.textContent=(b?b.n+' · ':'')+(bk?(k===1?'morgen':DL[n])+' '+bk.n+': Zeiten auf Anfrage':(sp?'regulär wieder '+DL[n]+' ab ':'öffnet '+(k===1?'morgen':DL[n])+' ')+f(H[n][0])+'\u00a0Uhr')});
 $$('.week').forEach(w=>{const di=w.nextElementSibling;
- [1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button'),s=H[d]&&besonders((d-td+7)%7);b.type='button';b.innerHTML=DN[d]+'<small>'+(s?'Feiertag':(H[d]?H[d][0]+'–'+H[d][1]:'zu'))+'</small>';if(!H[d]||(s&&!s.a))b.classList.add('zu');b.dataset.d=d;w.appendChild(b)});
+ [1,2,3,4,5,6,0].forEach(d=>{const b=document.createElement('button'),s=H[d]&&besonders((d-td+7)%7);b.type='button';b.innerHTML=DN[d]+'<small>'+(s?(s.a?'auf Anfrage':'Feiertag'):(H[d]?H[d][0]+'–'+H[d][1]:'zu'))+'</small>';if(!H[d]||(s&&!s.a))b.classList.add('zu');b.dataset.d=d;w.appendChild(b)});
  const pick=d=>{const o=(d-td+7)%7,s=H[d]&&besonders(o),x=tag(o);$$('button',w).forEach(b=>b.classList.toggle('on',+b.dataset.d===d));
   di.innerHTML=(d===td?'<b>Heute</b> · ':'')+DL[d]+(s?', '+x.getDate()+'.'+(x.getMonth()+1)+'. '+s.n+': '+(s.a?'<b>Zeiten auf Anfrage</b>':'geschlossen'):': '+(H[d]?'<b>'+f(H[d][0])+' – '+f(H[d][1])+' Uhr</b>':'geschlossen'))};
  w.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.d)});pick(td)});
