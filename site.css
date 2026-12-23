@@ -120,7 +120,7 @@ section{padding:72px 0}
 .rail-wrap{position:relative;margin-top:34px;padding-inline:70px}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*18px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 2px 8px}
 .rail::-webkit-scrollbar{display:none}
-.rail>*{scroll-snap-align:start;scroll-snap-stop:always}
+.rail>*{scroll-snap-align:start}@media(pointer:coarse){.rail>*{scroll-snap-stop:always}}
 .rail.r3{grid-auto-columns:calc((100% - 2*18px)/3)}
 .arr{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--cud);box-shadow:0 10px 30px rgba(36,27,22,.14);transition:background .2s,color .2s,opacity .2s}
 .arr svg{width:20px;height:20px}
