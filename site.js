@@ -16,8 +16,8 @@ const f=h=>String(h).padStart(2,'0')+':00';
 const tag=o=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+o);
 const ostern=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,g=Math.floor((8*b+13)/25),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return new Date(y,Math.floor(x/31)-1,x%31+1)};
 const besonders=o=>{const x=tag(o),md=(x.getMonth()+1)*100+x.getDate(),fix={101:'Neujahr',106:'Heilige Drei Könige',501:'Tag der Arbeit',1003:'Tag der Deutschen Einheit',1101:'Allerheiligen',1225:'1. Weihnachtstag',1226:'2. Weihnachtstag'};
- if(fix[md])return{a:[101,106,1225,1226].includes(md)?1:0,n:fix[md]};
- const dd=Math.round((x-ostern(x.getFullYear()))/864e5),bew={'-2':'Karfreitag','1':'Ostermontag','39':'Christi Himmelfahrt','50':'Pfingstmontag','60':'Fronleichnam'};return bew[dd]?{a:0,n:bew[dd]}:null};
+ if(fix[md])return{/* feiertage-2027 */a:1,n:fix[md]};
+ const dd=Math.round((x-ostern(x.getFullYear()))/864e5),bew={'-2':'Karfreitag','1':'Ostermontag','39':'Christi Himmelfahrt','50':'Pfingstmontag','60':'Fronleichnam'};return bew[dd]?{a:1,n:bew[dd]}:null};
 $$('.js-today').forEach(el=>{const st=$('.st',el),hs=$('.hs',el),dot=$('.dot',el),h=H[td],b=besonders(0);
  if(h&&b&&b.a){dot.classList.add('af');st.textContent='Heute Zeiten auf Anfrage';hs.textContent=b.n;return}
  if(h&&!b&&hr>=h[0]&&hr<h[1]){st.textContent='Jetzt geöffnet';hs.textContent='heute bis '+f(h[1])+'\u00a0Uhr';return}
